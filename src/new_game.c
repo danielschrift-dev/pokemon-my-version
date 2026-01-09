@@ -131,7 +131,14 @@ static void ClearFrontierRecord(void)
 
 static void WarpToTruck(void)
 {
-    SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+    struct Pokemon starterMon;
+    CreateMon(&starterMon, SPECIES_EMPOLEON, 50, 32, 0, 0, OT_ID_PLAYER_ID, 0);
+    u16 heldItem = ITEM_ORAN_BERRY;
+    SetMonData(&starterMon, MON_DATA_HELD_ITEM, &heldItem);
+    GiveMonToPlayer(&starterMon);
+    
+    SetWarpDestination(MAP_GROUP(MAP_MY_STATING_TOWN), MAP_NUM(MAP_MY_STATING_TOWN), WARP_ID_NONE, 10, 10);
+    //SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
     WarpIntoMap();
 }
 

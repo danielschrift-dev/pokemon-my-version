@@ -1,0 +1,9 @@
+script EventScript_InGameIntro {
+    lockall
+    setvar(VAR_LITTLEROOT_INTRO_STATE, 1)
+    setflag(FLAG_SYS_B_DASH)
+    special(CloseInGameIntro)
+    waitstate
+    releaseall
+    end
+}

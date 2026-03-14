@@ -323,6 +323,7 @@
 #define VAR_TEMP_FRONTIER_TUTOR_ID         VAR_TEMP_E
 
 #define VAR_TEMP_TRANSFERRED_SPECIES  VAR_TEMP_1
+#define VAR_UNUSED_0x4000  0x4000
 
 #if TESTING
 #define TESTING_VARS_START                  0x9000
@@ -335,5 +336,6 @@
 #define TESTING_VAR_UNUSED_6                (TESTING_VARS_START + 0x6)
 #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
 #endif // TESTING
-
+//My project variables
+#define VAR_LAB_OFEK_STATE 0x404E
 #endif // GUARD_CONSTANTS_VARS_H

@@ -1,0 +1,25 @@
+mapscripts Route_1_MapScripts {}
+
+// TM12 - Taunt
+script Route1_EventScript_ItemTaunt {
+    finditem(ITEM_TM12)
+    end
+}
+
+// TM72 - Volt Switch
+script Route1_EventScript_ItemVoltSwitch {
+    finditem(ITEM_TM49)
+    end
+}
+
+// Sitrus Berry
+script Route1_EventScript_ItemSitrusBerry {
+    finditem(ITEM_SITRUS_BERRY)
+    end
+}
+
+// Thunder Stone
+script Route1_EventScript_ItemThunderStone {
+    finditem(ITEM_THUNDER_STONE)
+    end
+}

@@ -1,0 +1,145 @@
+{
+  "id": "MAP_KASUTO_GYM",
+  "name": "KASUTO_GYM",
+  "layout": "LAYOUT_KASUTO_GYM",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_ABANDONED_SHIP",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "KASUTO_KGYM",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 5,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "KasutoGym_Event_KasutoNPC",
+      "flag": "0"
+    },
+    {
+      "local_id": "REGGEV_KGYM",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 4,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_GYM_REGGEV_GONE"
+    },
+    {
+      "local_id": "FAKE_OFEK_KGYM",
+      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
+      "x": 6,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_GYM_OFEK_GONE"
+    },
+    {
+      "local_id": "ADI_KGYM",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_GYM_ADI_GONE"
+    },
+    {
+      "local_id": "TALISMAN_KGYM",
+      "graphics_id": "OBJ_EVENT_GFX_ZIGZAG_CUSHION",
+      "x": 5,
+      "y": 4,
+      "elevation": 10,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_GYM_TALISMAN_GONE"
+    }
+  ],
+  "warp_events": [
+    {
+      "warp_id": "ASHDOD_KASUTO_GYM",
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ASHDOD_TOWN_OG",
+      "dest_warp_id": "0"
+    },
+    {
+      "warp_id": "ASHDOD_KASUTO_GYM2",
+      "x": 4,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_ASHDOD_TOWN_OG",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "KasutoGym_Event_Cutscene"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "KasutoGym_Event_Cutscene"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 6,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "KasutoGym_Event_Cutscene"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "KasutoGym_Event_Cutscene"
+    }
+  ],
+  "bg_events": []
+}

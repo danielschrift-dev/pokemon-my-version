@@ -1166,4 +1166,22 @@ EventScript_VsSeekerChargingDone::
 
 	.include "data/maps/NewMap1/scripts.inc"
 
-	.include "data/maps/MyStatingTown/scripts.inc"
+	.include "data/maps/MyStartingTown/scripts.inc"
+
+	.include "data/maps/StartTownFixed/scripts.inc"
+
+	.include "data/maps/FixedMapLab/scripts.inc"
+
+	.include "data/maps/MRoute_1/scripts.inc"
+
+	.include "data/maps/Route_1/scripts.inc"
+
+	.include "data/maps/Ashdod_Town/scripts.inc"
+
+	.include "data/maps/Ashdod_TownOG/scripts.inc"
+
+	.include "data/maps/TE_QATRA/scripts.inc"
+
+	.include "data/maps/KASHI_HOUSE/scripts.inc"
+
+	.include "data/maps/KASUTO_GYM/scripts.inc"

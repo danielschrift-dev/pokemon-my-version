@@ -1,0 +1,88 @@
+{
+  "id": "MAP_ASHDOD_TOWN_OG",
+  "name": "Ashdod_TownOG",
+  "layout": "LAYOUT_ASHDOD_TOWN_OG",
+  "music": "MUS_DEWFORD",
+  "region_map_section": "MAPSEC_ABANDONED_SHIP",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE_1",
+      "offset": 16,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "ADI",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 25,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ashdod_EventScript_Adi",
+      "flag": "0"
+    },
+    {
+      "local_id": "ADI_COPY_ID",
+      "graphics_id": "OBJ_EVENT_GFX_WALLY",
+      "x": 31,
+      "y": 10,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "NULL",
+      "flag": "FLAG_HIDE_ADI_ASHODOD"
+    }
+  ],
+  "warp_events": [
+    {
+      "warp_id": "KASUTO_GYM_ASHDOD",
+      "x": 22,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_KASUTO_GYM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 28,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_ASHDOD_TOWN_OG",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_ASHDOD_TOWN_OG",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 10,
+      "elevation": 0,
+      "var": "FLAG_DEFEATED_ADI_ASHDOD",
+      "var_value": "0",
+      "script": "Ashdod_EventScript_adi_before_gym"
+    }
+  ],
+  "bg_events": []
+}

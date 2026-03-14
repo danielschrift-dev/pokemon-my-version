@@ -1,0 +1,217 @@
+mapscripts StartTownFixed_MapScripts {
+    MAP_SCRIPT_ON_LOAD: StartTownFixed_OnLoad
+}
+
+script StartTownFixed_OnLoad {
+    if (flag(FLAG_REGGEV_DESTROYED_GARDEN)) {
+        setmetatile(16, 11, 0x1D0, FALSE)
+        setmetatile(17, 11, 0x1D1, FALSE)
+        setmetatile(18, 11, 0x1D2, FALSE)
+        setmetatile(16, 12, 0x1D8, FALSE)
+        setmetatile(17, 12, 0x1D9, FALSE)
+        setmetatile(18, 12, 0x1DA, FALSE)
+        setmetatile(16, 13, 0x1E0, FALSE)
+        setmetatile(17, 13, 0x1E1, FALSE)
+        setmetatile(18, 13, 0x1E2, FALSE)
+        special(DrawWholeMapView)
+    }
+}
+
+script StartTownFixed_EventScript_BlockGrass {
+    lockall
+    
+    msgbox(format("DEOXYS: GET YOUR POKEMON FIRST NOOB"), MSGBOX_SIGN)
+    closemessage
+    
+    applymovement(OBJ_EVENT_ID_PLAYER, MyStartingTownFixed_Movement_StepBack)
+    waitmovement(0)
+    
+    releaseall
+    end
+}
+
+script StartTownFixed_EventScript_BlockGrass_up {
+    lockall
+    
+    msgbox(format("DEOXYS: GET YOUR POKEMON FIRST NOOB"), MSGBOX_SIGN)
+    closemessage
+    
+    applymovement(OBJ_EVENT_ID_PLAYER, MyStartingTownFixed_Movement_Stepup)
+    waitmovement(0)
+    
+    releaseall
+    end
+}
+
+movement MyStartingTownFixed_Movement_StepBack {
+    walk_down
+    step_end
+}
+
+movement MyStartingTownFixed_Movement_Stepup {
+    walk_up
+    step_end
+}
+
+script StartTownFixed_Sign1 {
+    msgbox(format("Welcome to our Legendary garden"), MSGBOX_SIGN)
+    end
+}
+
+script StartTownFixed_Sign2 {
+    msgbox(format("Evil rival house"), MSGBOX_SIGN)
+    end
+}
+
+script StartTownFixed_Sign3 {
+    msgbox(format("Kashi and Simona home"), MSGBOX_SIGN)
+    end
+}
+
+script StartTownFixed_Sign4 {
+    msgbox(format("Ofek and Chikorita's lab."), MSGBOX_SIGN)
+    end
+}
+
+  script GederaTown_EventScript_RegevDestruction {
+    lockall
+    // Check if Kashi has the balls and hasn't seen the event
+    if (flag(FLAG_RECEIVED_POKEBALLS_FROM_ADI) && !flag(FLAG_REGGEV_DESTROYED_GARDEN)) {
+
+        clearflag(FLAG_HIDE_GEDERA_REGEV)
+        addobject(REGGEV)
+
+        msgbox(format("Kashi is coming back home with\n
+        a big smile on his face\l
+        He knows that his quest to get his\l
+        favorite Pokemons is coming to an end\l
+        and a new era of training with his new\l
+        Legendary Pokemon Suicune has arrived.\p
+        surly nothing can go wrong now right?"))
+        closemessage
+        
+        // 2. Kashi walks to a better view point
+        applymovement(OBJ_EVENT_ID_PLAYER, KashiWalksToGarden)
+        waitmovement(0)
+        
+        // 3. Regev shouts the order
+        playbgm(MUS_ENCOUNTER_MAGMA, TRUE)
+        msgbox("???:So...\n
+        Its true\l
+        I am the main villain of this game\p
+        Kashi:Whoever you are, leave me alone\n
+        You already stole my starter\p
+        ???:I'll never leave you alone\n
+        And never forgive you\l
+        After all our history...\l
+        Bro.")
+        playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+        waitmoncry
+
+        msgbox("DEOXYS: GOD I HATE WHEN SOMEONE\n
+        YOU DON'T KNOW CALLS YOU BRO\l
+        I AM NOT YOUR BROTHER\l
+        FUCK OFF")
+
+        playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+        waitmoncry
+        msgbox("DEOXYS: SORRY...\n
+        I HATE IT")
+        closemessage
+
+        playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+        waitmoncry
+
+        msgbox("???:ok... \n
+        I am not Done with you BRO\p
+        ???: Suicune use GUST")
+        closemessage
+
+        // 4. THE EFFECT: Suicune's cry and screen flash
+        playmoncry(SPECIES_SUICUNE, CRY_MODE_NORMAL)
+        waitmoncry
+        playse(SE_M_GUST) // Sound effect of GUST
+        fadescreen(FADE_TO_BLACK) // Flash the screen white
+        delay(60)
+        
+        // 5. THE TRANSFORMATION: Changing the tiles to dust
+        setmetatile(16, 11, 0x1D0, FALSE) // Tile 1
+        setmetatile(17, 11, 0x1D1, FALSE) // Tile 2
+        setmetatile(18, 11, 0x1D2, FALSE) // Tile 3
+        setmetatile(16, 12, 0x1D8, FALSE) // Tile 4
+        setmetatile(17, 12, 0x1D9, FALSE) // Tile 5
+        setmetatile(18, 12, 0x1DA, FALSE) // Tile 6
+        setmetatile(16, 13, 0x1E0, FALSE) // Tile 7
+        setmetatile(17, 13, 0x1E1, FALSE) // Tile 8
+        setmetatile(18, 13, 0x1E2, FALSE) // Tile 9
+
+        delay(60)
+
+        // This command forces the game to redraw the map with the new tiles
+        special(DrawWholeMapView)
+        
+        fadescreen(FADE_FROM_BLACK) // Fade back from the flash
+        delay(60)
+
+        // 6. Regev brags and runs
+        msgbox(format("???: EVRETHING CAN GO WRONG BRO"))
+        closemessage
+        
+        applymovement(REGGEV, RegevExitsTown) // Regev runs away
+        waitmovement(0)
+        removeobject(REGGEV)
+
+        setflag(FLAG_HIDE_GEDERA_REGEV)
+
+        msgbox("Kashi looked at the garden\n
+        with tears in his eyes realizing\p
+        This is not a kids game, in this life\p
+        IT'S KILL OR BE KILLED\p
+        HE IS NOT")
+        closemessage
+
+        fadescreen(FADE_TO_BLACK)
+
+        msgbox(format("INVINCIBLE"))
+        closemessage
+
+        fadescreen(FADE_FROM_BLACK)
+        
+        setflag(FLAG_REGGEV_DESTROYED_GARDEN)
+        savebgm(MUS_DUMMY)
+        fadedefaultbgm
+    }
+    releaseall
+    end
+}
+
+script StartTownFixed_Sign_RegevHouse {
+    lock
+    // after the event
+    if (flag(FLAG_REGGEV_DESTROYED_GARDEN)) {
+        msgbox(format("The door is locked tight.\n"
+                      "There's a messy note: 'Don't bother knocking. I'm in Ashdod now, and the Suicune is staying with me. - Your BRO'."))
+    } 
+    // before the event
+    else {
+        msgbox(format("Regev's House.\n"
+                      "You can hear someone inside practicing villain laughs... It's kind of cringe."))
+    }
+    closemessage
+    release
+    end
+}
+
+// Movements
+movement KashiWalksToGarden {
+    walk_fast_down *5
+    walk_right * 6
+    walk_fast_down *4
+    step_end
+}
+
+movement RegevExitsTown {
+    walk_left * 6
+    walk_up *11
+    step_end
+}

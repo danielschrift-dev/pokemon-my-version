@@ -4422,14 +4422,104 @@
       "blockdata_filepath": "data/layouts/NewMap1/map.bin"
     },
     {
-      "id": "LAYOUT_MY_STATING_TOWN",
-      "name": "MyStatingTown_Layout",
+      "id": "LAYOUT_MY_STARTING_TOWN",
+      "name": "MyStartingTown_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Pacifidlog",
+      "border_filepath": "data/layouts/MyStartingTown/border.bin",
+      "blockdata_filepath": "data/layouts/MyStartingTown/map.bin"
+    },
+    {
+      "id": "LAYOUT_START_TOWN_FIXED",
+      "name": "StartTownFixed_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/StartTownFixed/border.bin",
+      "blockdata_filepath": "data/layouts/StartTownFixed/map.bin"
+    },
+    {
+      "id": "LAYOUT_FIXED_MAP_LAB",
+      "name": "FixedMapLab_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PrettyPetalFlowerShop",
+      "border_filepath": "data/layouts/FixedMapLab/border.bin",
+      "blockdata_filepath": "data/layouts/FixedMapLab/map.bin"
+    },
+    {
+      "id": "LAYOUT_MROUTE_1",
+      "name": "MRoute_1_Layout",
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",
-      "border_filepath": "data/layouts/MyStatingTown/border.bin",
-      "blockdata_filepath": "data/layouts/MyStatingTown/map.bin"
+      "border_filepath": "data/layouts/MRoute_1/border.bin",
+      "blockdata_filepath": "data/layouts/MRoute_1/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE_1",
+      "name": "Route_1_Layout",
+      "width": 28,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Route_1/border.bin",
+      "blockdata_filepath": "data/layouts/Route_1/map.bin"
+    },
+    {
+      "id": "LAYOUT_ASHDOD_TOWN",
+      "name": "Ashdod_Town_Layout",
+      "width": 23,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_PetalburgGym",
+      "border_filepath": "data/layouts/Ashdod_Town/border.bin",
+      "blockdata_filepath": "data/layouts/Ashdod_Town/map.bin"
+    },
+    {
+      "id": "LAYOUT_ASHDOD_TOWN_OG",
+      "name": "Ashdod_TownOG_Layout",
+      "width": 62,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/Ashdod_TownOG/border.bin",
+      "blockdata_filepath": "data/layouts/Ashdod_TownOG/map.bin"
+    },
+    {
+      "id": "LAYOUT_TE_QATRA",
+      "name": "TE_QATRA_Layout",
+      "width": 22,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/TE_QATRA/border.bin",
+      "blockdata_filepath": "data/layouts/TE_QATRA/map.bin"
+    },
+    {
+      "id": "LAYOUT_KASHI_HOUSE",
+      "name": "KASHI_HOUSE_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/KASHI_HOUSE/border.bin",
+      "blockdata_filepath": "data/layouts/KASHI_HOUSE/map.bin"
+    },
+    {
+      "id": "LAYOUT_KASUTO_GYM",
+      "name": "KASUTO_GYM_Layout",
+      "width": 10,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MossdeepGameCorner",
+      "border_filepath": "data/layouts/KASUTO_GYM/border.bin",
+      "blockdata_filepath": "data/layouts/KASUTO_GYM/map.bin"
     }
   ]
 }

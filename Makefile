@@ -283,6 +283,12 @@ endif
 .SHELLSTATUS ?= 0
 
 ifeq ($(SETUP_PREREQS),1)
+#poryscript
+%.s: %.png
+	$(GFX) $< $@
+# חוק להמרה אוטומטית של Poryscript
+data/maps/%/scripts.inc: data/maps/%/scripts.pory
+	poryscript -i $< -o $@
   # If set on: Default target or a rule requiring a scan
   # Forcibly execute `make tools` since we need them for what we are doing.
   $(foreach line, $(shell $(MAKE) -f make_tools.mk | sed "s/ /__SPACE__/g"), $(info $(subst __SPACE__, ,$(line))))

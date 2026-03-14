@@ -10,7 +10,6 @@ InsideOfTruck_OnLoad:
 	end
 
 InsideOfTruck_OnResume:
-	setstepcallback STEP_CB_TRUCK
 	end
 
 InsideOfTruck_EventScript_SetIntroFlags::

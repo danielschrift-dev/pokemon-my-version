@@ -1,0 +1,379 @@
+mapscripts FixedMapLab_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION{
+        if (var(VAR_LAB_OFEK_STATE) == 0){
+            setflag(FLAG_HIDE_LAB_DEOXIS)
+            setflag(FLAG_HIDE_LAB_NEW_OFEK)
+            setflag(FLAG_HIDE_LAB_TOTODILE)
+            setflag(FLAG_HIDE_LAB_REGGEV)
+
+            clearflag(FLAG_HIDE_LAB_OFEK)
+            clearflag(FLAG_HIDE_LAB_CHIKORITA)
+
+        }
+    } 
+
+    MAP_SCRIPT_ON_FRAME_TABLE [
+        VAR_LAB_OFEK_STATE, 0:  FixedMapLab_EventScript_FirstEntry
+    ]
+}
+
+script FixedMapLab_EventScript_FirstEntry {
+    lockall
+    setrespawn(HEAL_LOCATION_START_TOWN_FIXED)    playse(SE_PIN)
+    applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark)
+    waitmovement(0)
+    delay(59)
+
+    special(SpawnCameraObject)
+    applymovement(OBJ_EVENT_ID_CAMERA, FixedMapLab_Movement_CameraUp)
+    waitmovement(0)
+
+    applymovement(Ofek, FixedMapLab_Movement_OfekRuns)
+    waitmovement(0)
+
+    applymovement(Chikorita, FixedMapLab_Movement_OfekRuns)
+    waitmovement(0)
+
+    applymovement(OBJ_EVENT_ID_CAMERA, FixedMapLab_Movement_CameraDown)
+    waitmovement(0)
+    special(RemoveCameraObject) 
+
+    msgbox(format("???:Oh man...\n
+    I am on vacation now.\p
+    Ofek:I'm so high right now\n
+    I can give you a cool Pokémon Kashi\l
+    but NOT Chikorita!\l
+    she gives me a reason to exist\l
+    ...\p
+    OFEK IS LOOKING AT YOU WITH SCARY RED EYES.\p
+    OFEK:Oh shit, I am the fucking professor of this game.\p
+    OFEK:I am like a god.\n
+    You don't want to fuck with a GOD.\l
+    Let's fight man.\l
+    You ready?\l
+    Let's go!\l
+    YOU AFRAID?????"))
+    closemessage
+
+    fadescreen(FADE_TO_BLACK)
+
+    delay(30)
+
+    msgbox(format("Hey guys\n
+    Be careful, real talk is coming\p
+    It's me, the developer. sorry about my friend ofek here.\l
+    Maybe we gave him too much power and he became very scary.\l
+    I know it sucks.\l 
+    You play a game and then some guy smokes too much, and gets all mad with power and starts to break shit.\p
+    Again I am so sorry about this. I am going to talk to him and we're gonna fix it.\p
+    love you honeypop Pie.\p
+    ps....\n
+    ...\p
+    ONLY MONIKA"), MSGBOX_SIGN)
+    closemessage
+
+    fadescreen(FADE_FROM_BLACK)
+
+    delay(30)
+
+    msgbox(format("OFEK:Hello there! Welcome to the world of Pokémon! My name is OFEK! People call me the Pokémon professor!\l
+    This world is inhabited by creatures called Pokémon!\p
+    And I am the KING OF THIS PLACE, I can fight anyone here\l
+    YOU WANNA GO?......\l
+    I am not doing this boring cutscene.\l
+    I am gonna rule the world with my Chikorita.\p
+    You are dead Kashi I am gonna eat you."))
+    closemessage
+
+    fadescreen(FADE_TO_BLACK)
+    
+    delay(30)
+
+    clearflag(FLAG_HIDE_LAB_DEOXIS)
+    addobject(Deoxys)
+    playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL) 
+    waitmoncry
+
+    fadescreen(FADE_FROM_BLACK)
+
+    delay(60)
+
+    fadescreen(FADE_TO_BLACK)
+    playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(75)
+    playmoncry(SPECIES_CHIKORITA, CRY_MODE_FAINT)
+    waitmoncry
+    delay(75)
+    removeobject(Chikorita)
+    setflag(FLAG_HIDE_LAB_CHIKORITA)
+
+    fadescreen(FADE_FROM_BLACK)
+    delay(75)
+
+    msgbox(format("OFEK: Noooooooooo, my Chikorita..... \n
+    where did you go?\l
+    I am sorry\l
+    I will stop, just give her back.\p
+    DEOXYS:THERE WILL BE NO MORE WARNINGS \p
+    YOU ARE DONE HERE OFEK."), MSGBOX_SIGN)
+    closemessage
+
+    fadescreen(FADE_TO_BLACK)
+    applymovement(Deoxys, FixedMapLab_Movement_Deoxys)
+    waitmovement(0)
+    delay(30)
+    fadescreen(FADE_FROM_BLACK)
+    delay(100)
+
+    playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+    waitmoncry
+    
+
+    playse(SE_M_HYPER_BEAM)
+    delay(30)
+    fadescreen(FADE_TO_WHITE)
+    playse(SE_M_EXPLOSION)
+    delay(100)
+    removeobject(Ofek)
+    setflag(FLAG_HIDE_LAB_OFEK)
+
+    fadescreen(FADE_FROM_WHITE)
+
+    delay(110)
+
+    fadescreen(FADE_TO_BLACK)
+    delay(60)
+    playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(60)
+    removeobject(Deoxys)
+    setflag(FLAG_HIDE_LAB_DEOXIS)
+    fadescreen(FADE_FROM_BLACK)
+
+    playse(SE_SLIDING_DOOR)
+    delay(15)
+
+    setobjectxyperm(New_Ofek, 7, 19)
+    clearflag(FLAG_HIDE_LAB_NEW_OFEK)
+    addobject(New_Ofek)
+    applymovement(New_Ofek, FixedMapLab_Movement_New_Ofek_Look_Player)
+    waitmovement(0)
+    msgbox(format("???:Hello there, I am Ofek\n
+    the Pokemon Professor\l
+    Let's get your starter Pokemon."), MSGBOX_SIGN)
+    closemessage
+
+    applymovement(New_Ofek, FixedMapLab_Movement_New_Ofek_Go_Pokeball)
+    waitmovement(0)
+    setobjectxyperm(Totodaile, 7, 19)
+    clearflag(FLAG_HIDE_LAB_TOTODILE)
+    addobject(Totodaile)
+    playmoncry(SPECIES_TOTODILE, CRY_MODE_NORMAL)
+    waitmoncry
+    delay(30)
+    applymovement(Totodaile, FixedMapLab_Movement_Totodaile_Go_Pokeball)
+    waitmovement(0)
+
+    setobjectxyperm(New_Ofek, 19, 7) 
+    setobjectxyperm(Totodaile, 15, 5)
+
+
+    setvar(VAR_LAB_OFEK_STATE, 4)
+    releaseall
+}
+ 
+movement FixedMapLab_Movement_CameraUp {
+    walk_up * 9
+    step_end
+}
+
+movement FixedMapLab_Movement_CameraDown {
+    walk_down * 9
+    step_end
+}
+
+movement FixedMapLab_Movement_OfekRuns {
+    walk_down * 13
+    walk_left * 5
+    face_player
+    step_end
+}
+
+movement FixedMapLab_Movement_Deoxys {
+    walk_left * 2
+    face_player
+    step_end
+}
+
+movement FixedMapLab_Movement_New_Ofek_Look_Player {
+    face_player
+    step_end
+}
+
+movement FixedMapLab_Movement_New_Ofek_Go_Pokeball {
+    walk_up * 1
+    walk_right *11
+    walk_up * 11
+    walk_right *1
+    step_end
+}
+
+movement FixedMapLab_Movement_Totodaile_Go_Pokeball {
+    walk_up * 3
+    walk_right * 8 
+    walk_up *11
+    step_end
+}
+
+
+
+script FixedMapLab_EventScript_NewOfek {
+    msgbox(format("Kashi: you are not Ofek\p
+    'Ofek':What do you mean? It's me, Ofek! I love climbing\l
+    can't stop smoking....\l
+    you know me.\p
+    Kashi:You are not Ofek man, you don't even look like Ofek.\l
+    Who are you?\p"), MSGBOX_NPC)
+    closemessage
+
+    playmoncry(SPECIES_DEOXYS,CRY_MODE_NORMAL)
+    delay(30)
+    msgbox(format("DEOXYS: HE IS OFEK\l
+    UNDERSTOOD?\p
+    Kashi: Ofek you look so good and real and exactly like Ofek\p
+    'Ofek':OOGA BOOGA BOULDERING"), MSGBOX_NPC)
+    closemessage
+}
+
+script FixedMapLab_EventScript_Totodile {
+    playmoncry(SPECIES_TOTODILE,CRY_MODE_NORMAL)
+    delay(30)
+    msgbox(format("Totodile: to-to to-to to to to-to to-to ..........\l
+    (FUCK Chikorita)"))
+    closemessage
+}
+
+script FixedMapLab_EventScript_Pokeball{
+    lockall
+
+    if (flag(FLAG_HIDE_SUICUNE_BALL)) {
+        releaseall
+        end
+        }
+
+
+    showmonpic(SPECIES_SUICUNE, 3, 35)
+
+    msgbox(format("'Ofek':We got a lot of this guy around here\l 
+    Do you want Suicune?"), MSGBOX_YESNO)
+
+    if (var(VAR_RESULT) == YES) {
+        hidemonpic
+        setflag(FLAG_SYS_POKEMON_GET)
+        setflag(FLAG_SYS_POKEDEX_GET)
+        special(EnableNationalPokedex)
+
+        playbgm(MUS_ENCOUNTER_BRENDAN, FALSE)
+        msgbox(format("???: OUT OF MY WAY, LOSER!"))
+        closemessage
+
+        playse(SE_PIN)
+        applymovement(OBJ_EVENT_ID_PLAYER, Common_Movement_ExclamationMark)
+        waitmovement(0)
+
+        clearflag(FLAG_HIDE_LAB_REGGEV)
+        addobject(Reggev)
+
+        applymovement(Reggev, FixedMapLab_Movement_RegevEnters)
+        waitmovement(0)
+
+        applymovement(OBJ_EVENT_ID_PLAYER, FixedMapLab_Movement_KashiPushed)
+        applymovement(Reggev, FixedMapLab_Movement_RegevTakesSpot)
+        waitmovement(0)
+
+        removeobject(Suicune_Ball)
+        setflag(FLAG_HIDE_SUICUNE_BALL)
+        playse(SE_FLEE)
+        delay(30)
+
+        msgbox(format("???: Haha! This Suicune is mine now.\n
+        I don't care about your stupid rules!\p
+        ???:You left me to rot on that MINECRAFT server and now... now you're gonna pay\p
+        I am going to pee on that Suicune"))
+        closemessage
+
+        applymovement(Reggev, FixedMapLab_Movement_RegevLeaves)
+        waitmovement(0)
+        removeobject(Reggev)
+        setflag(FLAG_HIDE_LAB_REGGEV)
+        delay(30)
+
+        fadedefaultbgm
+        delay(30)
+
+        msgbox(format("'Ofek': Oh my god... he took Suicune!\p
+        I could have just given him one...\n
+        We have a garden full of them\p
+        Kashi: Can you give me a Suicune then\p
+        'Ofek': I dont have any pokeballs on me\l
+        just grab some in our neigbor ASHDOD TOWN and grab one from the garden\l
+        I only have that lame ass Chikorita\n
+        I found on the road. I think she has some mental damage or something.\p
+        Chikorita: Chi.. \n
+        Chik...\l
+        Chikor...\p
+        Kashi: She seems fine to me.\p
+        'Ofek': Wait. \p
+        Chikorita: chik- chikori\n
+        CHOKORITO....\l
+        You can buy pigeon harness and leash in AliExpress, I can send you a link\l
+        https://www.aliexpress.com/p/tesla-landing/index.html?scenario=c_ppc_item_bridge&productId=1005009639352154&\p
+        Kashi: She is so broken"))
+        closemessage
+
+
+        
+
+        givemon(SPECIES_CHIKORITA, 15, ITEM_LEFTOVERS)
+        playfanfare(MUS_OBTAIN_ITEM)
+        msgbox(format("{PLAYER} received the MENTALLY ILL Chikorita!"))
+        waitfanfare
+        closemessage
+
+
+        removeobject(Suicune_Ball)
+        setflag(FLAG_HIDE_SUICUNE_BALL)
+    }
+    else {
+        hidemonpic
+        msgbox(format("'Ofek':Yea you have so much options here..."))
+        closemessage
+    }
+
+    releaseall
+}
+movement FixedMapLab_Movement_RegevEnters{
+    walk_up * 3
+    walk_right * 11
+    walk_up * 7
+    step_end
+}
+
+movement FixedMapLab_Movement_KashiPushed {
+    lock_facing_direction
+    walk_fast_up
+    unlock_facing_direction
+    face_down
+    step_end
+}
+
+movement FixedMapLab_Movement_RegevTakesSpot {
+    walk_fast_up
+    step_end
+    }
+
+movement FixedMapLab_Movement_RegevLeaves {
+    walk_fast_down *11
+    step_end
+}

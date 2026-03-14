@@ -43,23 +43,23 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
-#define FLAG_UNUSED_0x02F    0x2F // Unused Flag
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_HIDE_LAB_DEOXIS    0x20 // lab scane start with no deoxis
+#define FLAG_HIDE_LAB_OFEK    0x21 // lab scane hide ofek after scane
+#define FLAG_HIDE_LAB_CHIKORITA    0x22 // lab scaane hide chikorita
+#define FLAG_HIDE_LAB_NEW_OFEK    0x23 // lab scane start witnout "new ofek"
+#define FLAG_HIDE_LAB_TOTODILE    0x24 // lab scane start without totdile
+#define FLAG_HIDE_LAB_REGGEV    0x25 // lab scane without reggev
+#define FLAG_HIDE_SUICUNE_BALL    0x26 // hide suicune Pokeball after picked
+#define FLAG_ITEM_ROUTE1_TM_TAUNT    0x27 // FIND TAUNT ON KVISH 7 MAP
+#define FLAG_ITEM_ROUTE1_TM_VOLT_SWITCH    0x28 // FIND VOLT SWITCH ON KVISH 7 MAP
+#define FLAG_ITEM_ROUTE1_SITRUS_BERRY    0x29 // FIND SITRUS BERRY ON KIVSH 7 MAP 
+#define FLAG_ITEM_ROUTE1_THUNDER_STONE    0x2A // FIND THUNDER STONE ON KIVSH 7 MAP  
+#define FLAG_DEFEATED_ADI_ASHDOD    0x2B // Unused Flag
+#define FLAG_RECEIVED_POKEBALLS_FROM_ADI    0x2C // Unused Flag
+#define FLAG_REGGEV_DESTROYED_GARDEN    0x2D // Unused Flag
+#define FLAG_HIDE_GEDERA_REGEV    0x2E // Unused Flag
+#define FLAG_ITEM_TEL_QUATRA_SNARL    0x2F // Unused Flag
+#define FLAG_DITTO_GAVE_EGG    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag
@@ -75,14 +75,14 @@
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
+#define FLAG_KASUTO_GYM_CUTSCANE    0x40 // Unused Flag
+#define FLAG_REDSTONE_BADGE    0x41 // Unused Flag
+#define FLAG_GYM_OFEK_GONE    0x42 // Unused Flag
+#define FLAG_GYM_ADI_GONE    0x43 // Unused Flag
+#define FLAG_GYM_REGGEV_GONE    0x44 // Unused Flag
+#define FLAG_KASUTO_CUTSCENE_PLAYED    0x45 // Unused Flag
+#define FLAG_GYM_TALISMAN_GONE    0x46 // Unused Flag
+#define FLAG_HIDE_ADI_ASHODOD    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag

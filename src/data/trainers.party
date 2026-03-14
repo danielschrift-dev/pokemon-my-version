@@ -4789,38 +4789,40 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Crunch
 
 === TRAINER_ROXANNE_1 ===
-Name: ROXANNE
+Name: KASUTO
 Class: Leader
 Pic: Leader Roxanne
-Gender: Female
-Music: Female
-Items: Potion / Potion
+Gender: Male
+Music: Male
 Double Battle: No
-AI: Basic Trainer
+AI: Check Bad Move / Try To Faint / Check Viability
 
-Geodude
-Level: 12
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+Munchlax @ Chesto Berry
+Level: 19
+Ability: Gluttony
+- Rest
+- Curse
+- Play Rough
+- Body Slam
 
-Geodude
-Level: 12
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+Bewear @ Choice Band
+Level: 20
+Ability: Fluffy
+- Superpower
 
-Nosepass @ Oran Berry
-Level: 15
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Block
-- Harden
-- Tackle
-- Rock Tomb
+Absol @ Razor Claw
+Level: 19
+Ability: Super Luck
+- Pursuit
+- Quick Attack
+- Focus Energy
+- Torment
+
+Mewtwo
+Level: 21
+Ability: Pressure
+Shiny: Yes
+- Psychic
 
 === TRAINER_BRAWLY_1 ===
 Name: BRAWLY
@@ -16873,3 +16875,31 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_ADI_ASHDOD ===
+Name: ADI
+Class: Pkmn Trainer 1
+Pic: Wally
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Check Bad Move / Try To Faint / Check Viability
+
+Pikachu (Bulbasaur)
+Level: 14
+- Leech Seed
+- Protect
+- Razor Leaf
+
+Pikachu (Jigglypuff)
+Level: 14
+- Sing
+- Calm Mind
+- Disarming Voice
+
+Pikachu (Growlithe)
+Level: 15
+- Flame Charge
+- Will O Wisp
+- Covet
+

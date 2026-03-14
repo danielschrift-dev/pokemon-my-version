@@ -33,7 +33,8 @@
     "gMapGroup_IndoorRoute113",
     "gMapGroup_IndoorRoute123",
     "gMapGroup_IndoorRoute119",
-    "gMapGroup_IndoorRoute124"
+    "gMapGroup_IndoorRoute124",
+    "MyRegion1"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -94,7 +95,8 @@
     "Underwater_Route105",
     "Underwater_Route125",
     "NewMap1",
-    "MyStatingTown"
+    "MRoute_1",
+    "Ashdod_Town"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -622,5 +624,15 @@
   ],
   "gMapGroup_IndoorRoute124": [
     "Route124_DivingTreasureHuntersHouse"
+  ],
+  "MyRegion1": [
+    "MyStartingTown",
+    "StartTownFixed",
+    "FixedMapLab",
+    "Route_1",
+    "Ashdod_TownOG",
+    "TE_QATRA",
+    "KASHI_HOUSE",
+    "KASUTO_GYM"
   ]
 }

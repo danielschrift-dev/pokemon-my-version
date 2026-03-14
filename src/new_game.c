@@ -1,5 +1,8 @@
 #include "global.h"
+#include "constants/flags.h"  // הספריה שמכילה את FLAG_HIDE_GEDERA_REGEV
+#include "string_util.h"
 #include "new_game.h"
+#include "constants/heal_locations.h"
 #include "random.h"
 #include "pokemon.h"
 #include "roamer.h"
@@ -52,7 +55,6 @@
 extern const u8 EventScript_ResetAllMapFlags[];
 
 static void ClearFrontierRecord(void);
-static void WarpToTruck(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -129,18 +131,13 @@ static void ClearFrontierRecord(void)
     gSaveBlock2Ptr->frontier.opponentNames[1][0] = EOS;
 }
 
-static void WarpToTruck(void)
-{
-    struct Pokemon starterMon;
-    CreateMon(&starterMon, SPECIES_EMPOLEON, 50, 32, 0, 0, OT_ID_PLAYER_ID, 0);
-    u16 heldItem = ITEM_ORAN_BERRY;
-    SetMonData(&starterMon, MON_DATA_HELD_ITEM, &heldItem);
-    GiveMonToPlayer(&starterMon);
-    
-    SetWarpDestination(MAP_GROUP(MAP_MY_STATING_TOWN), MAP_NUM(MAP_MY_STATING_TOWN), WARP_ID_NONE, 10, 10);
-    //SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
-    WarpIntoMap();
-}
+// static void WarpToTruck(void)
+// {
+//     SetWarpDestination(MAP_GROUP(MAP_START_TOWN_FIXED), MAP_NUM(MAP_START_TOWN_FIXED), WARP_ID_NONE, 10, 10);
+//     //SetWarpDestination(MAP_GROUP(MAP_MY_STARTING_TOWN), MAP_NUM(MAP_MY_STARTING_TOWN), WARP_ID_NONE, 10, 10);
+//     //SetWarpDestination(MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1);
+//     WarpIntoMap();
+// }
 
 void Sav2_ClearSetDefault(void)
 {
@@ -204,7 +201,15 @@ void NewGameInitData(void)
     InitDewfordTrend();
     ResetFanClub();
     ResetLotteryCorner();
-    WarpToTruck();
+
+    gSaveBlock2Ptr->playerGender = MALE;
+    static const u8 sDefaultPlayerName[] = _("Kashi");
+    StringCopy(gSaveBlock2Ptr->playerName, sDefaultPlayerName);
+    SetWarpDestination(MAP_GROUP(MAP_START_TOWN_FIXED), MAP_NUM(MAP_START_TOWN_FIXED), WARP_ID_NONE, 9, 17);
+
+    SetLastHealLocationWarp(HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F);
+    WarpIntoMap();
+
     RunScriptImmediately(EventScript_ResetAllMapFlags);
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
@@ -220,6 +225,37 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    // יצירת מיוטו רמה 100
+    CreateMon(&gPlayerParty[0], SPECIES_MEWTWO, 100, 31, 0, 0, OT_ID_PLAYER_ID, 0);
+
+    // הגדרת מתקפות (Moves)
+    u16 moves[] = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_ICE_BEAM, MOVE_AURA_SPHERE}; 
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE1, &moves[0]);
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE2, &moves[1]);
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE3, &moves[2]);
+    SetMonData(&gPlayerParty[0], MON_DATA_MOVE4, &moves[3]);
+
+    // הגדרת IV מקסימלי (31) לכל הסטאטים
+    u8 iv = 31;
+    SetMonData(&gPlayerParty[0], MON_DATA_HP_IV, &iv);
+    SetMonData(&gPlayerParty[0], MON_DATA_ATK_IV, &iv);
+    SetMonData(&gPlayerParty[0], MON_DATA_DEF_IV, &iv);
+    SetMonData(&gPlayerParty[0], MON_DATA_SPEED_IV, &iv);
+    SetMonData(&gPlayerParty[0], MON_DATA_SPATK_IV, &iv);
+    SetMonData(&gPlayerParty[0], MON_DATA_SPDEF_IV, &iv);
+
+    // הגדרת EV מקסימלי (252 - שים לב שאי אפשר הכל 252, אז שמתי למרכזיים)
+    u8 evMax = 252;
+    SetMonData(&gPlayerParty[0], MON_DATA_SPATK_EV, &evMax);
+    SetMonData(&gPlayerParty[0], MON_DATA_SPEED_EV, &evMax);
+    u8 evHP = 6;
+    SetMonData(&gPlayerParty[0], MON_DATA_HP_EV, &evHP);
+
+    // עדכון כמות הפוקימונים בשישייה ל-1
+    gPlayerPartyCount = 1;
+
+    FlagSet(FLAG_HIDE_GEDERA_REGEV);
+    FlagSet(FLAG_SYS_B_DASH);
 }
 
 static void ResetMiniGamesRecords(void)

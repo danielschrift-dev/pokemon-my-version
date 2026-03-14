@@ -1,0 +1,61 @@
+mapscripts TE_QATRA_MapScripts {}
+
+script Route1_EventScript_ItemSnarl {
+    lock
+    finditem(ITEM_TM48)
+    release
+    end
+}
+
+script TEL_QATRA_EventScript_ditto1 {
+    lock
+    playmoncry(SPECIES_DITTO,CRY_MODE_NORMAL)
+    delay(30)
+    msgbox(format("Ditto: ditooo\n
+    dit ditto..........\l
+    (She looked way better when we met)"))
+    closemessage
+    release
+}
+
+script TEL_QATRA_EventScript_ditto2 {
+    lock
+    playmoncry(SPECIES_DITTO,CRY_MODE_NORMAL)
+    delay(30)
+
+    if (flag(FLAG_DITTO_GAVE_EGG)) {
+        msgbox("Ditto: dit dito diti\n
+        DITOOOOO.....\l
+        (Don't look at me like that.\l
+        I have a rave to attend to)")
+        closemessage
+    }
+
+
+    else
+    {
+        msgbox("Ditto: ditooo\n
+        dit ditto..........\l
+        (IM IN GREAT PAIN)\p
+        diti ditooo\n
+        ditttttt\l
+        (I can't take care of a baby\l
+        I have my all life before me\l
+        YOU TAKE IT)")
+        closemessage
+
+        giveegg(SPECIES_LOPUNNY)
+        msgbox(format("Kashi received a sexy Egg?"))
+        setflag(FLAG_DITTO_GAVE_EGG)
+        closemessage
+    }
+    release
+    end
+}
+
+script TelQatra_EventScript_MainSign {
+    msgbox(format("TEL QATRA - ANCIENT RUINS\n"
+                  "Please respect the site.\p"
+                  "WARNING: Do not interact with local Dittos. They are going through some personal stuff."), MSGBOX_SIGN)
+    end
+}

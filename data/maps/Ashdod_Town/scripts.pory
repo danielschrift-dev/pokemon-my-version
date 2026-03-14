@@ -1,0 +1,171 @@
+mapscripts Ashdod_Town_MapScripts {}
+script Ashdod_EventScript_Adi {
+    lock
+    faceplayer
+    
+    // player won adi 
+    if (flag(FLAG_DEFEATED_ADI_ASHDOD)) {
+        msgbox("Adi: Next time I'll cheat")
+        release
+        end
+    }
+
+    // getting pokeballs from Adi
+    if (!flag(FLAG_RECEIVED_POKEBALLS_FROM_ADI)) {
+        msgbox("???:Hey Kashi, I got the job in this game\n
+        to help you and give you pokeballs\l
+        and stuff\p
+        ???:But then I heard everyone is\n
+        getting cool strong pokemon and \l
+        also I felt like everyone else in this\l
+        game is mean to you and steal from you\l
+        so naturally I asked Deoxys if I can\l
+        mess with you.")
+        closemessage
+
+        playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+        waitmoncry
+        delay(60)
+
+        msgbox("DEOXYS: I AGREED\p")
+        closemessage
+
+        playmoncry(SPECIES_DEOXYS, CRY_MODE_NORMAL)
+        waitmoncry
+        delay(60)
+
+        msgbox("Kashi: Come on Adi, be on my side\p
+        Adi:Hmmmmmmmmmmmmmmmmm...........\n
+        ....................\l
+        I'll help you under one condition\p
+        Kashi: What is it?\p
+        Adi: Say that my jokes are funny.\p
+        Kashi: Dude, really?\p
+        Adi: Yes.\p
+        Adi is looking at Kashi, knowing he \n
+        has no choice feeling so proud \l
+        of himself\p
+        Kashi: Adi,\n
+        you're jokes are so f\l
+        u\l
+        n\l
+        n\l")
+        closemessage
+
+        fadescreen(FADE_TO_BLACK)
+        delay(60)
+
+        msgbox("Dev talk number 2\p
+        I am sorry again guys\n
+        You're characters are stronger then me\l
+        I am a simple man\l
+        I think of funny jokes and write them\l
+        Only then I realize it was to much\l 
+        Lets just say that Adi is Funny\l
+        in his own way\p
+        I hope we can still be friends")
+        closemessage
+
+        fadescreen(FADE_FROM_BLACK)
+        delay(60)
+
+        msgbox("Adi: asshole....\n
+        You can have your stupid items")
+        closemessage
+
+        giveitem(ITEM_ULTRA_BALL, 50)
+        giveitem(ITEM_RARE_CANDY,999)
+       
+
+        setflag(FLAG_RECEIVED_POKEBALLS_FROM_ADI)
+        msgbox("Adi: Come back with more pokemon\n
+        for a real battle\l
+        I have a good team")
+        release
+        end
+    }
+
+    // Check if party is bigger then 2 
+    getpartysize
+    if (var(VAR_RESULT) < 2) {
+        msgbox("Adi: You have 1 Pokemon\n
+        I told you to come back with 2 Pokemon\l
+        You came back to hear some jokes?\p
+        Kashi: Yes....\n
+        Oh, Simona is calling got to go bye........\p")
+        release
+        end
+    }
+
+    // fight scane
+    msgbox("Adi:LETS BATTLE!!!")
+    
+    trainerbattle_single(TRAINER_ADI_ASHDOD, Adi_Intro, Adi_Outro, Ashdod_EventScript_AdiDefeated)
+    
+    release
+    end
+}
+
+script Ashdod_EventScript_AdiDefeated {
+    setflag(FLAG_DEFEATED_ADI_ASHDOD)
+    msgbox("Adi: I was lied to\n
+    Daniel told me he will give me a good team\l")
+    giveitem(ITEM_OLD_ROD) // getting rod as prize
+    msgbox("I guess you can fish now\n
+    Its not like you're gonna catch a\l
+    fucking DOLPHIN")
+    release
+    end
+}
+
+text Adi_Intro {
+    "GO PIKACHU!"
+}
+
+text Adi_Outro {
+    "Next time I'll ask GPT for help"
+}
+
+script Ashdod_EventScript_adi_before_gym {
+        lockall
+        clearflag(FLAG_HIDE_ADI_ASHODOD)
+        addobject(ADI_COPY_ID)
+
+        
+        applymovement(ADI_COPY_ID, Ashdod_Town_adi_push_Player)
+        waitmovement(ADI_COPY_ID)
+        applymovement(OBJ_EVENT_ID_PLAYER,Ashdod_town_Player_pushed)
+        waitmovement(0)
+        playse(SE_WALL_HIT)
+        msgbox("Adi: I want to give you good things.\n
+         Fight me first\p
+         Kashi: You used alot of force buddy\n
+         I am going to cry a little.")
+        closemessage
+        applymovement(ADI_COPY_ID, Ashdod_Town_adi_goes_back)
+        waitmovement(0)
+
+        removeobject(ADI_COPY_ID)
+        setflag(FLAG_HIDE_ADI_ASHODOD)
+        releaseall
+        end
+}
+
+
+movement Ashdod_Town_adi_push_Player {
+    walk_fast_left *8 
+    step_end
+}
+
+movement Ashdod_town_Player_pushed {
+    lock_facing_direction
+    walk_fast_left
+    unlock_facing_direction
+    face_right
+    step_end
+}
+
+movement Ashdod_Town_adi_goes_back {
+    walk_fast_right *8
+    step_end
+}

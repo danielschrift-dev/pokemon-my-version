@@ -1,0 +1,238 @@
+mapscripts KASUTO_GYM_MapScripts {
+    MAP_SCRIPT_ON_TRANSITION: KasutoGym_OnTransition
+}
+
+script KasutoGym_OnTransition {
+    if (!flag(FLAG_KASUTO_CUTSCENE_PLAYED)) {
+        setflag(FLAG_GYM_ADI_GONE)
+        clearflag(FLAG_GYM_TALISMAN_GONE)
+    }
+}
+
+script KasutoGym_Event_Cutscene {
+    lockall
+    
+    if (flag(FLAG_KASUTO_CUTSCENE_PLAYED)) {
+        setvar(VAR_TEMP_0, 1) 
+        releaseall
+        end
+    }
+    
+    clearflag(FLAG_GYM_ADI_GONE)
+    addobject(ADI_KGYM)
+    playse(SE_DOOR)
+    waitse
+    applymovement(ADI_KGYM, Movement_KasutoGym_ADI_in) 
+
+    msgbox("???: Oh great, now we're 5.\n
+    We can't play anything.\l
+    Thanks Kashi.\p
+    Kashi: Adi came after me\n
+    why are you mad at me?\p
+    ??? and Adi: Thanks a lot Kashi...\p
+    Kasuto: I guess we can only play\n
+    TALISMAN?\p
+    Kashi: We are not doing the \n
+    Pokemon gym thing?\p
+    Kasuto: This is my gym puzzle.\p
+    Kashi: I am down to talisman\p
+    'Ofek': Quick question guys.\n
+    I am only testing how good friends\l
+    you are\l
+    Does Ofek even like Talisman?\p
+    Kashi and Kasuto and ???: YES!\p
+    Adi: I have an idea\n
+    Maybe we can all hang out in\l
+    A bar here in Ashdod...\p
+    Kasuto: Maybe we can go after the game\p
+    Kashi: I can't believe Schrift hooked us\n
+    with a Talisman Game\p
+    ???: YOU JINXED IT")
+    closemessage
+    
+    fadescreen(FADE_TO_BLACK)
+    msgbox(" Dev talk 3\n
+    Why are you doing this?\l
+    NO ONE IS PLAYING TALISMAN NOW\p")
+    closemessage
+
+    // Note: Kept your uppercase names exactly as you wrote them (no LOCALID_)
+    removeobject(TALISMAN_KGYM)
+    setflag(FLAG_GYM_TALISMAN_GONE)
+    fadescreen(FADE_FROM_BLACK)
+    
+    // --- Adi & Fake Ofek Leave ---
+    // Note: Changed the strange "\." at the end of this string to a regular "\p"
+    msgbox(" Adi: you know ...\n
+    The real Ofek would rather go out to a bar\p")
+    msgbox(" 'Ofek': Yeah I know, because I AM the real Ofek.")
+    closemessage
+    
+    applymovement(FAKE_OFEK_KGYM, Movement_KasutoGym_OFEK_out) 
+    waitmovement(0)
+    playse(SE_DOOR)
+    waitse
+    removeobject(FAKE_OFEK_KGYM)
+    setflag(FLAG_GYM_OFEK_GONE) 
+    
+    msgbox(" Adi: fool")
+    closemessage
+    
+    applymovement(ADI_KGYM, Movement_KasutoGym_ADI_out)
+    waitmovement(0)
+    playse(SE_DOOR)
+    waitse
+    removeobject(ADI_KGYM)
+    setflag(FLAG_GYM_ADI_GONE) 
+
+    // --- Rock Paper Scissors ---
+    // Note: Removed 'format()' around all these strings as requested
+    msgbox(" Kasuto: Alright, we got 2 trainers here.\n
+    Who fights me first?")
+    msgbox("Kashi: Rock, paper, scissors!")
+    msgbox("Both: 1... 2... 3!")
+    msgbox("Kashi: Rock.\n
+    ???: Paper.")
+    msgbox("Kashi: Hey, you went after me!")
+    msgbox(" Kasuto: Alright, let's just start.\n
+    I know a game Schrift will allow us\p
+    ???: League again? ....\p
+    Kasuto: Pokemom or League.\n
+    Your choice.\p
+    ???: I pick....\n
+    BLOODTHIRSTER SORAKA")
+    closemessage
+
+
+    fadescreen(FADE_TO_BLACK)
+    delay(60) 
+    msgbox("... 10 minutes later ...")
+    closemessage
+    fadescreen(FADE_FROM_BLACK)
+
+    msgbox("???: Easy..\n
+    Your Lux skills are very bad.")
+    closemessage
+    
+    applymovement(REGGEV_KGYM, Movement_KasutoGym_REGGEV_out) 
+    waitmovement(0)
+
+    playse(SE_DOOR)
+    waitse
+
+    removeobject(REGGEV_KGYM)
+    setflag(FLAG_GYM_REGGEV_GONE) 
+
+    msgbox("Kasuto: What about you Kashi?\nYou down for League or a Pokemon battle?")
+    
+    // The Choice Menu
+    dynmultipush("League", 0)
+    dynmultipush("Pokemon", 1)
+    dynmultistack(0, 0, FALSE, 2, FALSE, 0, DYN_MULTICHOICE_CB_NONE)
+    
+    if (var(VAR_RESULT) == 0) {
+        // Kashi chose League - Fourth Wall Break!
+        fadescreen(FADE_TO_BLACK)
+        msgbox(" Kashi...\n
+        Do you really expect me to \l
+        believe you're going to \l
+        play League right now?\l
+        You?\p
+        You know what?\n
+        You think you're cool?\l
+        If you play League against \l
+        Kasuto right now and win\l
+        I will code this Gym so you\l
+        get the Badge right here and now\l
+        How's that sound?\p
+        Well?\n
+        I'm waiting for you. play League.")
+        closemessage
+        fadescreen(FADE_FROM_BLACK)
+    }
+    
+    msgbox("Kasuto: Pokemon it is!")
+    closemessage
+
+    setflag(FLAG_KASUTO_CUTSCENE_PLAYED)
+    setvar(VAR_TEMP_0, 1) 
+    
+    goto(KasutoBattle_Logic)
+}
+
+
+// --- 2. Kasuto NPC Script ---
+script KasutoGym_Event_KasutoNPC {
+    lock
+    faceplayer
+    
+    if (flag(FLAG_REDSTONE_BADGE)) { 
+        msgbox("Kasuto: You know, maybe I should have challenged you to a game of League instead. Next time!")
+        release
+        end
+    }
+    
+    msgbox("Kasuto: You're back! Ready for round two? Let's do this!")
+    goto(KasutoBattle_Logic)
+}
+
+
+// --- 3. Shared Battle Logic ---
+script KasutoBattle_Logic {
+    // Note: trainerbattle_single REQUIRES two texts (intro and defeat). I added "Let's go!" as the intro. You can change it.
+    trainerbattle_single(TRAINER_ROXANNE_1, "Let's go!", "That is what i get for only picking bears.")
+    
+    // ----- הקוד ממשיך מכאן רק אם השחקן ניצח -----
+    
+    msgbox("Kashi: Dude\n
+    You got shiny MEWTWO???\p
+    Kasuto: Shiny? he is normal\p
+    Kashi: COLORBLIND JOKES ARE FUNNY")
+    
+    // Badge Sequence
+    playfanfare(MUS_OBTAIN_BADGE)
+    message("{PLAYER} received the REDSTONE BADGE from Kasuto the minecraft teacher!")
+    waitmessage
+    waitfanfare
+    setflag(FLAG_REDSTONE_BADGE) 
+    
+    // TM Sequence
+    msgbox("Kasuto: And take this TM too. It might help you out.")
+    giveitem(ITEM_TM90) 
+    
+    msgbox("Kashi: Who the is that ??? guy ?.\p
+    Kasuto: Don't you recognize him?\n
+    he has an annoying name, I think it start with P")
+    
+    releaseall
+    end
+}
+
+
+// --- 4. Movement Data --- 
+movement Movement_KasutoGym_ADI_in {
+    walk_up * 1 
+    walk_right * 3 
+    walk_up * 1 
+    step_end
+}
+
+movement Movement_KasutoGym_ADI_out {
+    walk_down * 1 
+    walk_left * 3 
+    walk_down * 1 
+    step_end
+    }
+
+movement Movement_KasutoGym_OFEK_out {
+    walk_right * 1 
+    walk_down * 3 
+    walk_left * 3 
+    step_end
+    }    
+
+movement Movement_KasutoGym_REGGEV_out {
+    walk_left * 1 
+    walk_down * 4
+    step_end
+    }    

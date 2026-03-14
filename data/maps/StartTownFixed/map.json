@@ -1,0 +1,273 @@
+{
+  "id": "MAP_START_TOWN_FIXED",
+  "name": "StartTownFixed",
+  "layout": "LAYOUT_START_TOWN_FIXED",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_PALLET_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE_1",
+      "offset": 0,
+      "direction": "dive"
+    },
+    {
+      "map": "MAP_ROUTE_1",
+      "offset": -4,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_TE_QATRA",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "REGGEV",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_1",
+      "x": 13,
+      "y": 11,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "GederaTown_EventScript_RegevDestruction",
+      "flag": "FLAG_HIDE_GEDERA_REGEV"
+    }
+  ],
+  "warp_events": [
+    {
+      "warp_id": "GEDERA_LAB",
+      "x": 17,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_FIXED_MAP_LAB",
+      "dest_warp_id": "0",
+      "GEDERA_LAB": false
+    },
+    {
+      "warp_id": "WRAP_KASHI_HOUSE_GEDERA",
+      "x": 2,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_KASHI_HOUSE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 14,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "GederaTown_EventScript_RegevDestruction"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 19,
+      "elevation": 0,
+      "var": "VAR_LAB_OFEK_STATE",
+      "var_value": "0",
+      "script": "StartTownFixed_EventScript_BlockGrass_up"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 14,
+      "y": 3,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "StartTownFixed_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "StartTownFixed_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "StartTownFixed_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "StartTownFixed_Sign1"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "StartTownFixed_Sign_RegevHouse"
+    }
+  ]
+}

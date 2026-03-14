@@ -490,7 +490,7 @@
     },
     {
       "id": "MAPSEC_ABANDONED_SHIP",
-      "name": "ABANDONED SHIP",
+      "name": "ASHDOD TOWN",
       "x": 6,
       "y": 14,
       "width": 1,
@@ -693,7 +693,7 @@
     },
     {
       "id": "MAPSEC_PALLET_TOWN",
-      "name": "PALLET TOWN"
+      "name": "GEDERA TOWN"
     },
     {
       "id": "MAPSEC_VIRIDIAN_CITY",
@@ -1073,7 +1073,7 @@
     },
     {
       "id": "MAPSEC_ALTERING_CAVE_FRLG",
-      "name": "ALTERING CAVE"
+      "name": "TEL QATRA"
     },
     {
       "id": "MAPSEC_TANOBY_CHAMBERS",
@@ -1213,7 +1213,7 @@
     },
     {
       "id": "MAPSEC_ALTERING_CAVE",
-      "name": "ALTERING CAVE",
+      "name": "KVISH 7",
       "x": 6,
       "y": 8,
       "width": 1,
